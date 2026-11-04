@@ -1,7 +1,7 @@
 export const meta = {
   name: 'ship-issue',
   description: 'Implement a GitHub issue, review it through 3 lenses, have a fresh skeptic judge the findings, fix, open a draft PR and get CI green',
-  whenToUse: 'args: {issue: "<github issue url>", dry?: true (no push/PR), base?: "<git ref to branch from>"}',
+  whenToUse: 'args: {issue: "<github issue url>", dry?: true (no push/PR), base?: "<git ref to branch from>", notes?: "<extra instructions for every agent, override defaults>"}',
   phases: [
     { title: 'Setup' },
     { title: 'Implement' },
@@ -27,7 +27,8 @@ Find the repo locally (see CLAUDE.md layout), \`git fetch\`, then create a NEW g
   } },
 })
 if (!ws) throw new Error('setup failed')
-const CTX = `Issue: ${A.issue}\n${ws.issue_summary}\nWork ONLY in the worktree ${ws.worktree} (branch ${ws.branch}).\n${RULES}`
+const NOTES = A.notes ? `\nUser instructions (override the defaults above and below): ${A.notes}` : ''
+const CTX = `Issue: ${A.issue}\n${ws.issue_summary}\nWork ONLY in the worktree ${ws.worktree} (branch ${ws.branch}).\n${RULES}${NOTES}`
 
 phase('Implement')
 const impl = await agent(`${CTX}\n\nSolve the problem behind the issue. Implementation ideas in the issue are suggestions, not requirements: deviate when there is a better way, and note why in the commit message. Tests cover failure and edge cases (invalid input, errors, boundaries), not just the happy path. Think about maintainability: if the code around the change would be better refactored, weigh the value against the cost yourself. Do small, clearly worthwhile refactors here; for bigger ones, a follow-up issue beats a giant PR. Run the repo's tests and linters locally until they pass. Commit (conventional commits). Don't push.`, {
