@@ -75,7 +75,6 @@ ZSH_THEME="spaceship"
 plugins=(
   git
   kubectl
-  kube-ps1
   history-substring-search
   colored-man-pages
   zsh-syntax-highlighting
@@ -151,11 +150,11 @@ export SPACESHIP_PROMPT_ORDER=(
 )
 export SPACESHIP_HOST_SHOW=true
 export SPACESHIP_DIR_TRUNC=0
-export SPACESHIP_DIR_COLOR=199ff00af
+export SPACESHIP_DIR_COLOR=37
 export SPACESHIP_DIR_TRUNC_REPO=false
-export SPACESHIP_KUBECONTEXT_COLOR=166d75f00
+export SPACESHIP_KUBECTL_CONTEXT_COLOR=166
 SPACESHIP_KUBECTL_SHOW=true
-SPACESHIP_KUBECONTEXT_SHOW=true
+SPACESHIP_KUBECTL_CONTEXT_SHOW=true
 SPACESHIP_KUBECTL_VERSION_SHOW=false
 # Disable the % of EOL in a partial line
 export PROMPT_EOL_MARK=''
@@ -173,12 +172,10 @@ alias code=code-insiders
 PATH="$PATH:$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin"
 
 # golang
+export PATH=$PATH:/usr/local/go/bin
 export GOPATH=$HOME/go
 
 export PATH=$PATH:$HOME/bin:$GOPATH/bin
-
-# Go needed to auto download bin I think...
-export GO111MODULE=auto go get
 
 # CRC (openshift)
 export PATH="/home/edvin/.crc/bin:$PATH"
@@ -201,9 +198,6 @@ cheat () {
 	curl cht.sh/$1
 }
 
-# Stores all providers in 1 location, makes tf quicker
-export TF_PLUGIN_CACHE_DIR=$HOME/.terraform.d/plugin-cache
-
 # source tkn zsh completion
 #source ~/.local/completion/tekton.sh
 
@@ -211,8 +205,27 @@ export TF_PLUGIN_CACHE_DIR=$HOME/.terraform.d/plugin-cache
 # https://direnv.net/ create a .envrc file in your folder and get env
 eval "$(direnv hook zsh)"
 
+# ponytail: oh-my-zsh already runs compinit; a second one cost ~300ms
 autoload -U +X bashcompinit && bashcompinit
-autoload -U compinit; compinit
 #complete -o nospace -C /usr/local/bin/odo odo
 
-source ~/.local/completion/*
+for f in ~/.local/completion/*; do source $f; done
+
+export SOFTHSM2_CONF="$HOME/.config/softhsm2/softhsm2.conf"
+export GOOGLE_API_USE_CLIENT_CERTIFICATE=1
+export TSS2_LOG=fapi+NONE
+export TPM2_PKCS11_BACKEND=esysdb
+# Flutter crap
+PATH="$PATH:$HOME/Downloads/flutter_linux_3.41.4-stable/flutter/bin"
+export ANDROID_HOME=~/android-sdk
+export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
+export PATH="$HOME/.pub-cache/bin:$PATH"
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk
+export UV_ENABLED=true
+
+# enables keyring-auth
+export UV_KEYRING_PROVIDER=subprocess
+
+# enables us to install kognic-packages
+export UV_INDEX_URL=https://oauth2accesstoken@pypi.kognic.io/simple
+
