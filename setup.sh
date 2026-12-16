@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 
 # what directories should be installable by all users including the root user
 base=(
