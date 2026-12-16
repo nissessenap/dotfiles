@@ -9,11 +9,9 @@ base=(
 useronly=(
     git
     zsh
-    completion
     vim
     ghostty
     vscode
-    direnv
     claude
     starship
 )

@@ -17,7 +17,6 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 [[ ~/.cache/kubectl.zsh -nt =kubectl ]] || kubectl completion zsh > ~/.cache/kubectl.zsh
 source ~/.cache/kubectl.zsh
 complete -o nospace -C terraform terraform
-for f in ~/.local/completion/*; do source $f; done
 
 # Keys: up/down search history by what's typed, ctrl+arrows jump words
 autoload -U up-line-or-beginning-search down-line-or-beginning-search
