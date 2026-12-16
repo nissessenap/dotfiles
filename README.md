@@ -14,8 +14,6 @@ sudo dnf install ansible
 
 # Needed to refresh flathub repo
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-# Needed for flatpack config
-ansible-galaxy collection install community.general
 
 ```
 

@@ -11,7 +11,7 @@ fedoraPackages:
   - zsh
   - util-linux-user
   - direnv
-  - kubernetes-client
+  - kubectl # from the google cloud repo, conflicts with fedora's kubernetes-client
   - code
   - keychain
   - python3-pip
@@ -23,6 +23,5 @@ fedoraPackages:
   - ghostty
 
 flatpacks:
-  - com.slack.Slack
   - com.spotify.Client
 
