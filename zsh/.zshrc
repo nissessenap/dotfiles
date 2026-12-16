@@ -1,59 +1,66 @@
-export ZSH="$HOME/.oh-my-zsh"
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=10000
+setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history
+setopt auto_cd auto_pushd pushd_ignore_dups interactive_comments
 
-# Try starship in a subshell: `PROMPT_STARSHIP=1 zsh`
-if [[ -n $PROMPT_STARSHIP ]]; then
-  ZSH_THEME=""
-else
-  ZSH_THEME="spaceship"
-fi
+# Completion
+fpath=(~/.zsh/completions $fpath)
+autoload -Uz compinit && compinit
+autoload -U +X bashcompinit && bashcompinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
-plugins=(
-  git
-  kubectl
-  history-substring-search
-  colored-man-pages
-  zsh-syntax-highlighting
-  terraform
-)
+# kubectl completion, regenerated when kubectl is updated
+[[ ~/.cache/kubectl.zsh -nt =kubectl ]] || kubectl completion zsh > ~/.cache/kubectl.zsh
+source ~/.cache/kubectl.zsh
+complete -o nospace -C terraform terraform
+for f in ~/.local/completion/*; do source $f; done
 
-source $ZSH/oh-my-zsh.sh
+# Keys: up/down search history by what's typed, ctrl+arrows jump words
+autoload -U up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey -e
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
 
-# Spaceship
-SPACESHIP_PROMPT_ORDER=(
-  user
-  dir
-  host
-  git
-  golang
-  venv
-  kubectl
-  terraform
-  line_sep
-  exit_code
-  char
-)
-SPACESHIP_HOST_SHOW=true
-SPACESHIP_DIR_TRUNC=0
-SPACESHIP_DIR_COLOR=37
-SPACESHIP_DIR_TRUNC_REPO=false
-SPACESHIP_KUBECTL_SHOW=true
-SPACESHIP_KUBECTL_CONTEXT_SHOW=true
-SPACESHIP_KUBECTL_CONTEXT_COLOR=166
-SPACESHIP_KUBECTL_VERSION_SHOW=false
-
-[[ -n $PROMPT_STARSHIP ]] && eval "$(starship init zsh)"
-
-# Disable the % of EOL in a partial line
-export PROMPT_EOL_MARK=''
-export EDITOR=vim
-
+# Aliases
+alias ls='ls --color=auto'
+alias l='ls -lah'
+alias ll='ls -lh'
+alias grep='grep --color=auto'
+alias -- -='cd -'
+alias history='history 1'
+alias vi=vim
+alias code=code-insiders
 alias cdp="cd ~/projects"
 alias cdg="cd ~/go/src/github.com/NissesSenap"
-alias code=code-insiders
+alias g=git
+alias gst='git status'
+alias gp='git push'
+alias gpr='git pull --rebase'
+alias k=kubectl
+alias kgp='kubectl get pods'
+alias kgd='kubectl get deployment'
+alias kl='kubectl logs'
+alias tf=terraform
 
 cheat () {
   curl cht.sh/$1
 }
+
+export EDITOR=vim
+export PROMPT_EOL_MARK=''
+export MANPAGER="less -R --use-color -Dd+r -Du+b"
 
 # Go: installed manually in /usr/local/go (Fedora lags behind)
 export GOPATH=$HOME/go
@@ -77,7 +84,7 @@ export UV_KEYRING_PROVIDER=subprocess
 export UV_INDEX_URL=https://oauth2accesstoken@pypi.kognic.io/simple
 
 eval "$(direnv hook zsh)"
+eval "$(starship init zsh)"
 
-# oh-my-zsh already runs compinit; bashcompinit is for the bash-style scripts below
-autoload -U +X bashcompinit && bashcompinit
-for f in ~/.local/completion/*; do source $f; done
+# must be last
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null

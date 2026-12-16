@@ -5,10 +5,6 @@ This is a excellent blog if you also want to get [started](https://writingco.de/
 
 Then I add some ansible sprinkle on top.
 
-## submodules
-
-git submodule update --init --recursive
-
 ## Install
 
 ### Fedora
@@ -35,12 +31,6 @@ ansible-playbook playbook.yml
 
 The ansible script will install lots of good tools.
 It will also set ZSH as your default shell. Remember to login and out.
-
-### zsh
-
-```shell
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-```
 
 ### run the script
 
@@ -159,16 +149,6 @@ sudo fwupdmgr refresh
 fwupdmgr get-devices
 fwupdmgr get-updates
 sudo fwupdmgr update
-```
-
-## Commands
-
-### Random command
-
-Commands I never use and need to remember...
-
-```shell
-git submodule add https://github.com/zsh-users/zsh-syntax-highlighting.git zsh/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 ```
 
 ## Shell

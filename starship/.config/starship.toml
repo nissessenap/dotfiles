@@ -1,4 +1,4 @@
-# Mirrors the spaceship layout. Try it: `PROMPT_STARSHIP=1 zsh`
+# Prompt layout carried over from spaceship
 format = """
 $username$hostname$directory$git_branch$git_status$golang$python$kubernetes$terraform
 $status$character"""
