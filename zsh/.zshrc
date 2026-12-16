@@ -7,7 +7,8 @@ setopt auto_cd auto_pushd pushd_ignore_dups interactive_comments
 
 # Completion
 fpath=(~/.zsh/completions $fpath)
-autoload -Uz compinit && compinit
+mkdir -p ~/.cache/zsh
+autoload -Uz compinit && compinit -d ~/.cache/zsh/zcompdump
 autoload -U +X bashcompinit && bashcompinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
