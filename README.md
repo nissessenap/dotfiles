@@ -70,7 +70,7 @@ gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll false
 ### Fix shortcut
 
 ```bash
-name="termite"
+name="ghostty"
 binding="<CTRL><ALT>t"
 action="ghostty"
 
@@ -106,37 +106,7 @@ sudo dnf install brave-browser
 ## TODO
 
 - Turn stuff in to ansible when reasonable
-- Auto install vscode extensions
-
-### VScode
-
-There is today no easy way to manage extensions using git but there is a sync-option that is in preview but i don't want to use it...
-Instead my plan is to write a simple script that I will run from time to time to keep my extensions updated.
-
-```bash
-# Create the backup
-code --list-extensions > vscode-extensions.list
-# To install on a new client
-cat vscode-extensions.list | xargs -L 1 code --install-extension
-# It might have to say code or codium depending on os.
-```
-
-### Applications
-
-- manage all your favorite cli:s...
-  - kubectl
-  - etc
-
-I have created a repo to automatically download the latest releases of binaries from github called [gitHubBinDl](https://github.com/NissesSenap/gitHubBinDl/).
-I haven't updated in a long time so these commands probably is correct.
-
-```shell
-cd ~/.local/bin
-wget https://github.com/NissesSenap/gitHubBinDl/releases/download/v0.2.0/githubbindl_linux_amd64
-mv githubbindl_linux_amd64 githubbindl
-chmod 755 githubbindl
-# From the dotfiles folder
-```
+- VS Code extensions: use code-insiders settings sync
 
 ## Firmware updates
 

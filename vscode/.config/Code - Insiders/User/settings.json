@@ -1,0 +1,62 @@
+{
+    "editor.formatOnSave": true,
+    "explorer.confirmDragAndDrop": false,
+    "vim.useCtrlKeys": false,
+    "explorer.confirmDelete": false,
+    "githubPullRequests.terminalLinksHandler": "github",
+    "chat.editing.confirmEditRequestRemoval": false,
+    "chat.editing.confirmEditRequestRetry": false,
+    "githubPullRequests.pullBranch": "never",
+    "github.copilot.chat.codesearch.enabled": true,
+    "extensions.ignoreRecommendations": true,
+    "workbench.startupEditor": "none",
+    "python.analysis.typeCheckingMode": "standard",
+    "go.toolsManagement.autoUpdate": true,
+    "go.useLanguageServer": true,
+    "gopls": {
+        "formatting.gofumpt": true,
+    },
+    "go.lintTool": "golangci-lint",
+    "chat.mcp.discovery.enabled": {
+        "claude-desktop": true,
+        "windsurf": true,
+        "cursor-global": true,
+        "cursor-workspace": true
+    },
+    "python.defaultInterpreterPath": "/sbin/python3.14",
+    "chat.tools.terminal.autoApprove": {
+        "uv run pytest tests/test_app.py::TestSlackEventHandler::test_handle_mention_basic -v": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "uv": true,
+        "kubectl get applications -n argocd": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "kubectl logs": true,
+        "git\\": true,
+        "connection\\": true,
+        "failed\"": true,
+        "kubectl logs -n argocd deployment/argocd-server --tail=30 | grep -i \"repo\\|git\\|connection\\|failed\\|error\"": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    },
+    "explorer.confirmPasteNative": false,
+    "claudeCode.preferredLocation": "panel",
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "chat.tools.terminal.outputLocation": "chat",
+    "claudeCode.selectedModel": "default",
+    "chat.disableAIFeatures": true,
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "security.workspace.trust.untrustedFiles": "open",
+    "claudeCode.hideOnboarding": true,
+}
