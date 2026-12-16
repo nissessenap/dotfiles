@@ -3,6 +3,7 @@
 # Please adapt and uncomment the following lines:
 	name = Edvin Norling
 	email = edvin.norling@kognic.com
+	signingkey = /home/edvin/.ssh/id_rsa.pub
 [column]
 	ui = auto
 [branch]
@@ -35,3 +36,11 @@
 	autoupdate = true
 [pull]
     rebase = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[gpg]
+	format = ssh
