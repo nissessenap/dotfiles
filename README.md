@@ -23,12 +23,6 @@ ansible-galaxy collection install community.general
 
 ```
 
-### Arche
-
-```bash
-sudo pacman -S ansible
-```
-
 ### sudoers
 
 sudo sh -c "echo \"$USER ALL=(ALL) NOPASSWD:ALL\" >> /etc/sudoers"

@@ -28,3 +28,9 @@
     name: "{{ user }}"
     shell: /usr/bin/zsh
   when: zsh_path.stat.exists
+
+- name: Stow dotfiles
+  ansible.builtin.command: ./setup.sh
+  args:
+    chdir: "{{ playbook_dir }}/.."
+  become: false
