@@ -1,5 +1,6 @@
 ---
 - include_tasks: setup-RedHat.yml
+  tags: always
   when: ansible_os_family == 'RedHat'
 
 - include_tasks: x11-settings.yml

@@ -78,19 +78,6 @@
     - raid-check.timer
   tags: debloat
 
-# Keep localsearch (Nautilus search) off the Go module cache and Android SDK (~2.7M files)
-- name: Exclude caches from localsearch
-  become: false
-  ansible.builtin.file:
-    path: "{{ home }}/{{ item }}/.trackerignore"
-    state: touch
-    modification_time: preserve
-    access_time: preserve
-  loop:
-    - go/pkg
-    - android-sdk
-  tags: debloat
-
 # Disable SElLinux, I'm sorry
 - name: Disable SELinux
   selinux:
