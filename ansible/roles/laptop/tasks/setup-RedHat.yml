@@ -17,11 +17,6 @@
   community.general.copr:
     name: pgdev/ghostty
 
-# Setup starship repo
-- name: Enable project starship
-  community.general.copr:
-    name: atim/starship
-
 # Install vscode gpg repo
 - name: vscode gpg
   rpm_key:
@@ -56,6 +51,46 @@
     name: "{{ fedoraPackages }}"
     state: present
 
+# Bare-metal laptop: VMware/SPICE guest tools are dead weight
+- name: Remove VM guest tools
+  dnf:
+    name:
+      - open-vm-tools
+      - open-vm-tools-desktop
+      - spice-vdagent
+    state: absent
+  tags: debloat
+
+# No modem, iSCSI, Stratis or mdraid (btrfs on LUKS)
+- name: Disable unused services
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: false
+    state: stopped
+  loop:
+    - ModemManager.service
+    - iscsi-onboot.service
+    - iscsi-starter.service
+    - iscsid.socket
+    - iscsiuio.socket
+    - stratisd.service
+    - mdmonitor.service
+    - raid-check.timer
+  tags: debloat
+
+# Keep localsearch (Nautilus search) off the Go module cache and Android SDK (~2.7M files)
+- name: Exclude caches from localsearch
+  become: false
+  ansible.builtin.file:
+    path: "{{ home }}/{{ item }}/.trackerignore"
+    state: touch
+    modification_time: preserve
+    access_time: preserve
+  loop:
+    - go/pkg
+    - android-sdk
+  tags: debloat
+
 # Disable SElLinux, I'm sorry
 - name: Disable SELinux
   selinux:
@@ -72,3 +107,11 @@
     name: "{{ user }}"
     groups: docker
     append: yes
+
+# copr lags behind upstream; rerun the playbook to update
+- name: Install latest starship
+  ansible.builtin.unarchive:
+    src: https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-musl.tar.gz
+    dest: /usr/local/bin
+    remote_src: true
+    mode: "0755"

@@ -19,7 +19,7 @@ fedoraPackages:
   - google-cloud-sdk-gke-gcloud-auth-plugin # Will install glouc as well
   - moby-engine
   - cascadia-code-nf-fonts.noarch # Cascadia Code Nerd Font, needed for starship prompt
-  - starship
+  - zsh-syntax-highlighting
   - ghostty
 
 flatpacks:
