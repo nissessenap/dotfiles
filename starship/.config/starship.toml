@@ -1,0 +1,17 @@
+# Mirrors the spaceship layout. Try it: `PROMPT_STARSHIP=1 zsh`
+format = """
+$username$hostname$directory$git_branch$git_status$golang$python$kubernetes$terraform
+$status$character"""
+
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+style = "bold cyan"
+
+[kubernetes]
+disabled = false
+format = "[☸ $context( \\($namespace\\))]($style) "
+style = "bold 166"
+
+[status]
+disabled = false

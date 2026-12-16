@@ -1,6 +1,11 @@
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="spaceship"
+# Try starship in a subshell: `PROMPT_STARSHIP=1 zsh`
+if [[ -n $PROMPT_STARSHIP ]]; then
+  ZSH_THEME=""
+else
+  ZSH_THEME="spaceship"
+fi
 
 plugins=(
   git
@@ -35,6 +40,8 @@ SPACESHIP_KUBECTL_SHOW=true
 SPACESHIP_KUBECTL_CONTEXT_SHOW=true
 SPACESHIP_KUBECTL_CONTEXT_COLOR=166
 SPACESHIP_KUBECTL_VERSION_SHOW=false
+
+[[ -n $PROMPT_STARSHIP ]] && eval "$(starship init zsh)"
 
 # Disable the % of EOL in a partial line
 export PROMPT_EOL_MARK=''
